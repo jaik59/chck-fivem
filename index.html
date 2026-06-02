@@ -1,0 +1,628 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HVEZR STORE FREE FIVEM</title>
+    <link href="https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        :root {
+            --bg-dark: #070708;          
+            --panel-bg: #0e0e11;         
+            --input-bg: #15151a;         
+            --border-line: #222228;      
+            --text-white: #ffffff;       
+            --text-gray: #9ca3af;        
+            --text-dark: #4b5563;        
+            --neon-red: #f43f5e;         
+            --neon-amber: #f59e0b;       
+            --neon-blue: #3b82f6;
+            
+            --radius-super: 24px;        
+            --radius-inner: 14px;
+            --radius-pill: 50px;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Kanit', sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-dark);
+            color: var(--text-white);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 30px 15px;
+        }
+
+        .os-container {
+            width: 100%;
+            max-width: 1050px;
+            background: var(--panel-bg);
+            padding: 45px;
+            border-radius: var(--radius-super);
+            border: 1px solid var(--border-line);
+            box-shadow: 0 30px 70px rgba(0, 0, 0, 0.85);
+            position: relative;
+        }
+
+        .system-uptime {
+            position: absolute;
+            top: 25px;
+            right: 45px;
+            font-size: 0.75rem;
+            color: var(--text-dark);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        header {
+            margin-bottom: 35px;
+            border-bottom: 1px solid var(--border-line);
+            padding-bottom: 25px;
+        }
+
+        header h1 {
+            font-size: 2.2rem;
+            font-weight: 700;
+            letter-spacing: -0.5px;
+            text-transform: uppercase;
+        }
+
+        header p {
+            color: var(--text-gray);
+            font-size: 0.9rem;
+            font-weight: 300;
+        }
+
+        .server-banner-zone {
+            display: none;
+            width: 100%;
+            height: 120px;
+            border-radius: var(--radius-inner);
+            background-size: cover;
+            background-position: center;
+            margin-bottom: 25px;
+            border: 1px solid var(--border-line);
+            position: relative;
+            overflow: hidden;
+        }
+        .server-banner-overlay {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(to right, rgba(0,0,0,0.85), transparent);
+            display: flex;
+            align-items: center;
+            padding: 20px;
+            gap: 20px;
+        }
+        .server-mini-logo { width: 55px; height: 55px; border-radius: 10px; border: 1px solid rgba(255,255,255,0.2); }
+
+        .search-area {
+            display: flex;
+            gap: 14px;
+            margin-bottom: 25px;
+        }
+
+        .input-wrapper {
+            position: relative;
+            flex: 1;
+        }
+
+        .input-wrapper i {
+            position: absolute;
+            left: 20px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--text-dark);
+        }
+
+        input[type="text"] {
+            width: 100%;
+            padding: 18px 18px 18px 55px;
+            background: var(--input-bg);
+            border: 1px solid var(--border-line);
+            border-radius: var(--radius-inner);
+            color: var(--text-white);
+            font-size: 0.95rem;
+            outline: none;
+            transition: all 0.2s;
+        }
+
+        input[type="text"]:focus {
+            border-color: var(--text-white);
+        }
+
+        .btn-core {
+            padding: 0 30px;
+            background: var(--text-white);
+            color: var(--bg-dark);
+            border: none;
+            border-radius: var(--radius-inner);
+            font-size: 0.95rem;
+            font-weight: 700;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            transition: all 0.2s;
+        }
+        .btn-core:hover { background: var(--text-gray); }
+
+        /* แผงเรดาร์แจ้งเตือนแอดมิน */
+        .admin-radar-alert {
+            display: none;
+            background: #1c1214;
+            border: 1px solid rgba(244, 63, 94, 0.2);
+            border-radius: var(--radius-inner);
+            padding: 18px 24px;
+            margin-bottom: 25px;
+            align-items: center;
+            justify-content: space-between;
+            animation: flashGlow 2s infinite alternate;
+        }
+        .radar-title-box { display: flex; align-items: center; gap: 12px; font-weight: 500; font-size: 0.9rem; }
+        .radar-light { width: 10px; height: 10px; background: var(--neon-red); border-radius: 50%; box-shadow: 0 0 12px var(--neon-red); }
+
+        /* แถบโหลดอัตโนมัติ */
+        .stealth-refresh-bar {
+            display: none;
+            align-items: center;
+            justify-content: space-between;
+            background: #0b0b0e;
+            padding: 14px 24px;
+            border-radius: var(--radius-inner);
+            margin-bottom: 25px;
+            font-size: 0.85rem;
+            border: 1px solid var(--border-line);
+        }
+        .bar-container { width: 120px; height: 4px; background: var(--border-line); border-radius: 10px; overflow: hidden; }
+        .bar-fill { width: 100%; height: 100%; background: var(--neon-red); transition: width 0.2s linear; }
+
+        /* แดชบอร์ด */
+        .grid-stats {
+            display: none;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 16px;
+            margin-bottom: 25px;
+        }
+        .card-stat {
+            background: var(--input-bg);
+            padding: 20px 15px;
+            border-radius: var(--radius-inner);
+            border: 1px solid var(--border-line);
+            text-align: center;
+        }
+        .card-stat h5 { color: var(--text-gray); font-size: 0.75rem; font-weight: 400; text-transform: uppercase; margin-bottom: 6px; }
+        .card-stat p { font-size: 1.6rem; font-weight: 700; }
+
+        /* ตัวควบคุมแถบแท็บ */
+        .controls-row {
+            display: none;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            gap: 15px;
+        }
+        .tabs-group { display: flex; gap: 6px; }
+        .btn-tab {
+            padding: 10px 18px;
+            background: var(--input-bg);
+            border: 1px solid var(--border-line);
+            color: var(--text-gray);
+            border-radius: var(--radius-pill);
+            font-size: 0.8rem;
+            font-weight: 500;
+            cursor: pointer;
+        }
+        .btn-tab.active { background: var(--text-white); color: var(--bg-dark); border-color: var(--text-white); }
+
+        /* ตารางสไตล์ยุทธวิธี */
+        .table-scroller { display: none; overflow-x: auto; }
+        table { width: 100%; border-collapse: separate; border-spacing: 0 10px; }
+        th { text-align: left; padding: 12px 20px; color: var(--text-dark); font-weight: 500; font-size: 0.8rem; text-transform: uppercase; }
+        td { padding: 18px 20px; background: #111114; border-top: 1px solid var(--border-line); border-bottom: 1px solid var(--border-line); font-size: 0.9rem; }
+
+        tr td:first-child { border-left: 1px solid var(--border-line); border-top-left-radius: var(--radius-inner); border-bottom-left-radius: var(--radius-inner); font-weight: 700; color: var(--text-gray); }
+        tr td:last-child { border-right: 1px solid var(--border-line); border-top-right-radius: var(--radius-inner); border-bottom-right-radius: var(--radius-inner); }
+
+        tr.row-admin td { background: #1f1315 !important; border-top: 1px solid rgba(244, 63, 94, 0.3); border-bottom: 1px solid rgba(244, 63, 94, 0.3); }
+        tr.row-admin td:first-child { border-left: 1px solid rgba(244, 63, 94, 0.3); }
+        tr.row-admin td:last-child { border-right: 1px solid rgba(244, 63, 94, 0.3); }
+
+        /* ป้ายแท็กสถานะระบบ */
+        .tag-badge { display: inline-flex; align-items: center; gap: 6px; padding: 5px 12px; border-radius: var(--radius-pill); font-size: 0.75rem; margin-right: 5px; margin-bottom: 5px; background: var(--input-bg); color: var(--text-gray); border: 1px solid var(--border-line); text-decoration: none; cursor: pointer; }
+        .tag-badge:hover { border-color: var(--text-white); color: var(--text-white); }
+        
+        .badge-red { background: var(--neon-red); color: white !important; border: none; font-weight: 700; }
+        .badge-amber { background: rgba(245, 158, 11, 0.15); color: var(--neon-amber); border-color: rgba(245, 158, 11, 0.3); font-weight: 700; }
+        .badge-ping-spike { background: rgba(244, 63, 94, 0.15); color: var(--neon-red); border-color: rgba(244, 63, 94, 0.3); font-weight: 700; }
+
+        /* 📡 ปุ่มกดวาร์ปส่องลิงก์ไลฟ์สตรีม (NEW ดีไซน์โหดจัด) */
+        .btn-live-warp {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: var(--neon-amber);
+            color: #000 !important;
+            font-weight: 700;
+            padding: 6px 14px;
+            border-radius: var(--radius-inner);
+            font-size: 0.75rem;
+            text-decoration: none;
+            border: none;
+            box-shadow: 0 0 10px rgba(245, 158, 11, 0.4);
+            transition: all 0.2s ease;
+        }
+        .btn-live-warp:hover {
+            transform: scale(1.05);
+            box-shadow: 0 0 15px var(--neon-amber);
+        }
+
+        .toast-box { position: fixed; bottom: 30px; right: 30px; z-index: 9999; }
+        .toast-intel { display: flex; align-items: center; gap: 12px; background: var(--text-white); color: var(--bg-dark); padding: 16px 26px; border-radius: var(--radius-inner); font-weight: 700; font-size: 0.85rem; opacity: 0; transform: translateY(30px); transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275); box-shadow: 0 20px 40px rgba(0,0,0,0.6); text-transform: uppercase; }
+        .toast-intel.active { opacity: 1; transform: translateY(0); }
+
+        .sys-loader { display: none; text-align: center; margin: 30px 0; color: var(--text-white); }
+        .sys-error { display: none; background: rgba(244, 63, 94, 0.08); border: 1px solid rgba(244, 63, 94, 0.2); color: #fda4af; padding: 18px; border-radius: var(--radius-inner); text-align: center; margin-bottom: 20px; font-size: 0.9rem; }
+
+        @keyframes flashGlow { from { border-color: rgba(244, 63, 94, 0.2); } to { border-color: rgba(244, 63, 94, 0.5); box-shadow: 0 0 15px rgba(244, 63, 94, 0.1); } }
+    </style>
+</head>
+<body>
+
+<div class="os-container">
+    <div class="system-uptime">เวลา: <span id="uptimeClock">00:00</span></div>
+
+    <header>
+        <h1>HVEZR STORE OS</h1>
+        <p>ศูนย์ตรวจจับและดักฟังข้อมูลโครงข่าย - คัดแยกฐานข้อมูลแอดมิน </p>
+        <p>วิธีใช้ ให้เอา IP:30120 ลงท้ายด้วย เท่านั้น </p>
+    </header>
+
+    <div class="server-banner-zone" id="srvBanner">
+        <div class="server-banner-overlay">
+            <img src="" id="srvLogo" class="server-mini-logo" alt="logo">
+            <div>
+                <h3 id="srvName" style="font-size:1.1rem; font-weight:700;">SERVER LOG</h3>
+                <p id="srvMeta" style="font-size:0.8rem; color:var(--text-gray); margin-top:3px;"></p>
+            </div>
+        </div>
+    </div>
+
+    <div class="search-area">
+        <div class="input-wrapper">
+            <i class="fa-solid fa-network-wired"></i>
+            <input type="text" id="targetIp" placeholder="กรอก IP:30120 หลักเพื่อแสกน">
+        </div>
+        <button class="btn-core" onclick="triggerScan()">
+            <i class="fa-solid fa-satellite-dish"></i> เช็คคนออนไลน์
+        </button>
+    </div>
+
+    <div class="admin-radar-alert" id="radarPanel">
+        <div class="radar-title-box">
+            <span class="radar-light"></span>
+            <span>ADMIN INFILTRATION DETECTED : ระบบพบรายชื่อทีมงานลอบออนไลน์ในพิกัด</span>
+        </div>
+        <span class="badge-red" style="padding:4px 14px; border-radius:50px;" id="radarCount">0 คน</span>
+    </div>
+
+    <div class="stealth-refresh-bar" id="stealthBar">
+        <div>
+            <input type="checkbox" id="stealthSwitch" onchange="toggleStealthDrone()" style="margin-right:8px; cursor:pointer;">
+            <label for="stealthSwitch" style="cursor:pointer; font-weight:500;">เปิดใช้งานระบบดローンแฝงสแกนอัตโนมัติ (Real-time 2 วินาที)</label>
+        </div>
+        <div class="bar-container"><div class="bar-fill" id="stealthProgress"></div></div>
+    </div>
+
+    <div class="grid-stats" id="statsBoard">
+    <div class="card-stat">
+        <h5>ผู้เล่นทั้งหมด</h5>
+        <p id="statTotal">0</p>
+    </div>
+    <div class="card-stat">
+        <h5>เชื่อมต่อ DISCORD</h5>
+        <p id="statDc">0</p>
+    </div>
+    <div class="card-stat">
+        <h5>สตรีมเมอร์</h5>
+        <p id="statStreamers" style="color:var(--neon-amber)">0</p>
+    </div>
+    <div class="card-stat">
+        <h5>ปิงกระชาก (>150ms)</h5>
+        <p id="statSpike" style="color:var(--neon-red)">0</p>
+    </div>
+</div>
+    <div class="input-wrapper" id="liveSearchBox" style="display:none; margin-bottom:20px;">
+        <i class="fa-solid fa-magnifying-glass"></i>
+        <input type="text" id="fastIndexerInput" onkeyup="liveFilterIndex()" placeholder="ป้อนชื่อเป้าหมายหรือรหัสเพื่อกรองข้อมูลแบบเรียลไทม์...">
+    </div>
+
+    <div class="controls-row" id="controlsRow">
+        <div class="tabs-group">
+            <button class="btn-tab active" id="tabAll" onclick="changeTab('all')">เป้าหมายทั้งหมด</button>
+            <button class="btn-tab" id="tabAdminOnly" onclick="changeTab('admin')" style="color:var(--neon-red)">ส่องทีมงาน</button>
+            <button class="btn-tab" id="tabStreamerOnly" onclick="changeTab('streamer')" style="color:var(--neon-amber)">📡 ส่องคนไลฟ์สด</button>
+        </div>
+        <button onclick="extractToExcelCSV()" style="background:#1c1c24; border:1px solid var(--border-line); color:#fff; font-size:0.75rem; padding:8px 16px; border-radius:50px; cursor:pointer;">
+            <i class="fa-solid fa-file-export"></i> EXPORT TO CSV (EXCEL)
+        </button>
+    </div>
+
+    <div class="sys-loader" id="sysLoader">
+        <i class="fa-solid fa-atom fa-spin fa-2x"></i>
+        <p style="margin-top:12px; font-weight:300; font-size:0.85rem; color:var(--text-gray);">กำลังส่งโดรนไซเบอร์แฝงสแกนโครงข่ายเซิร์ฟเวอร์เกม...</p>
+    </div>
+
+    <div class="sys-error" id="sysError">ERROR</div>
+
+    <div class="table-scroller" id="tableArea">
+        <table>
+            <thead>
+                <tr>
+                    <th style="width: 80px;">ID</th>
+                    <th style="width: 240px;">TARGET CODE</th>
+                    <th>IDENTIFIERS DATA INDEX / CHANNELS</th>
+                </tr>
+            </thead>
+            <tbody id="playerMasterList"></tbody>
+        </table>
+    </div>
+</div>
+
+<div class="toast-box">
+    <div class="toast-intel" id="toastIntel">
+        <i class="fa-solid fa-fingerprint"></i> <span id="toastMsg">INTEL SECURED</span>
+    </div>
+</div>
+
+<script>
+    let masterData = [];
+    let activeTab = 'all';
+    let droneTimer = null;
+    let secondsCountdown = 2; 
+    let uptimeSeconds = 0;
+
+    setInterval(() => {
+        uptimeSeconds++;
+        let mins = Math.floor(uptimeSeconds / 60).toString().padStart(2, '0');
+        let secs = (uptimeSeconds % 60).toString().padStart(2, '0');
+        document.getElementById('uptimeClock').innerText = `${mins}:${secs}`;
+    }, 1000);
+
+    function triggerToast(msg) {
+        const toast = document.getElementById('toastIntel');
+        document.getElementById('toastMsg').innerText = msg;
+        toast.classList.add('active');
+        setTimeout(() => toast.classList.remove('active'), 2500);
+    }
+
+    function copyIdentifierCode(text, type) {
+        navigator.clipboard.writeText(text).then(() => {
+            triggerToast(`COPIED ${type} KEY`);
+        });
+    }
+
+    function toggleStealthDrone() {
+        const isChecked = document.getElementById('stealthSwitch').checked;
+        clearInterval(droneTimer);
+        document.getElementById('stealthProgress').style.width = "100%";
+
+        if (isChecked) {
+            secondsCountdown = 2; 
+            droneTimer = setInterval(() => {
+                secondsCountdown--;
+                let percentage = (secondsCountdown / 2) * 100;
+                document.getElementById('stealthProgress').style.width = percentage + "%";
+                if(secondsCountdown <= 0) {
+                    secondsCountdown = 2; 
+                    triggerScan(true);    
+                }
+            }, 1000);
+        }
+    }
+
+    function changeTab(tabName) {
+        activeTab = tabName;
+        document.querySelectorAll('.btn-tab').forEach(btn => btn.classList.remove('active'));
+        if(tabName === 'all') document.getElementById('tabAll').classList.add('active');
+        if(tabName === 'admin') document.getElementById('tabAdminOnly').classList.add('active');
+        if(tabName === 'streamer') document.getElementById('tabStreamerOnly').classList.add('active');
+        renderMasterTable(masterData);
+    }
+
+    function liveFilterIndex() {
+        const query = document.getElementById('fastIndexerInput').value.toLowerCase();
+        document.querySelectorAll('#playerMasterList tr').forEach(row => {
+            if (row.cells.length < 3) return;
+            const idCell = row.cells[0].innerText.toLowerCase();
+            const nameCell = row.cells[1].innerText.toLowerCase();
+            row.style.display = (idCell.includes(query) || nameCell.includes(query)) ? "" : "none";
+        });
+    }
+
+    function extractToExcelCSV() {
+        if(masterData.length === 0) return triggerToast('NO DATA TO EXPORT');
+        let csvRaw = "\uFEFFID,TARGET NAME,PING,STEAM HEX,DISCORD ID,LICENSE KEY,STREAM LINK\n";
+        masterData.forEach(p => {
+            csvRaw += `${p.id},"${p.name.replace(/"/g, '""')}",${p.ping},${p.steamHex},${p.discordId},${p.license},"${p.streamLink || 'ไม่มี'}"\n`;
+        });
+        const blobData = new Blob([csvRaw], { type: 'text/csv;charset=utf-8;' });
+        const downloadUrl = URL.createObjectURL(blobData);
+        const anchor = document.createElement("a");
+        anchor.setAttribute("href", downloadUrl);
+        anchor.setAttribute("download", `intel_report_${new Date().getTime()}.csv`);
+        document.body.appendChild(anchor);
+        anchor.click();
+        document.body.removeChild(anchor);
+        triggerToast('REPORT EXPORTED');
+    }
+
+    async function triggerScan(isStealth = false) {
+        const inputVal = document.getElementById('targetIp').value.trim();
+        if (!inputVal) return triggerToast('ENTER TARGET LINK OR IP');
+
+        if (!isStealth) {
+            document.getElementById('sysLoader').style.display = 'block';
+            document.getElementById('sysError').style.display = 'none';
+        }
+
+        try {
+            const myBackendUrl = `https://revezy-key-server.vercel.app/api/fivem?ip=${encodeURIComponent(inputVal)}`;
+            const resultData = await fetch(myBackendUrl).then(res => {
+                if (!res.ok) throw new Error('NETWORK REJECTED REQUEST');
+                return res.json();
+            });
+
+            document.getElementById('sysLoader').style.display = 'none';
+            document.getElementById('statsBoard').style.display = 'grid';
+            document.getElementById('controlsRow').style.display = 'flex';
+            document.getElementById('stealthBar').style.display = 'flex';
+            document.getElementById('liveSearchBox').style.display = 'block';
+
+            masterData = resultData.players || [];
+            
+            if(resultData.info) {
+                const srvBanner = document.getElementById('srvBanner');
+                const srvLogo = document.getElementById('srvLogo');
+                
+                if(resultData.info.banner) {
+                    srvBanner.style.backgroundImage = `url('${resultData.info.banner}')`;
+                } else {
+                    srvBanner.style.backgroundImage = 'none';
+                    srvBanner.style.backgroundColor = '#111115';
+                }
+                
+                if(resultData.info.icon) {
+                    srvLogo.src = `data:image/png;base64,${resultData.info.icon}`;
+                    srvLogo.style.display = 'block';
+                } else {
+                    srvLogo.style.display = 'none';
+                }
+                
+                document.getElementById('srvName').innerText = resultData.info.vars?.sv_hostname ? resultData.info.vars.sv_hostname.replace(/\^[0-9]/g, '') : 'DATA EXTRACTED';
+                document.getElementById('srvMeta').innerHTML = `ขีดจำกัดความจุโครงข่าย: <strong>${masterData.length} / ${resultData.info.maxClients || '??'}</strong> | สคริปต์ที่รันอยู่เบื้องหลัง: <strong>${resultData.info.resourcesCount || '0'} Resources</strong>`;
+                srvBanner.style.display = 'block';
+            }
+
+            processAnalyticsBoard(masterData);
+            renderMasterTable(masterData);
+
+        } catch (err) {
+            if(!isStealth) {
+                document.getElementById('sysLoader').style.display = 'none';
+                document.getElementById('sysError').style.display = 'block';
+                document.getElementById('sysError').innerText = `CRITICAL FAILURE: ${err.message}`;
+            }
+        }
+    }
+
+    function processAnalyticsBoard(players) {
+        let dc = 0, streamers = 0, admin = 0, spike = 0;
+        
+        players.forEach(p => {
+            if(p.discordId !== 'ไม่มี') dc++;
+            if(p.isAdmin) admin++;
+            if(p.isStreamer) streamers++;
+            if(p.ping > 150) spike++;
+        });
+
+        document.getElementById('statTotal').innerText = players.length;
+        document.getElementById('statDc').innerText = dc;
+        document.getElementById('statStreamers').innerText = streamers;
+        document.getElementById('statSpike').innerText = spike;
+
+        const radar = document.getElementById('radarPanel');
+        if (admin > 0) {
+            radar.style.display = 'flex';
+            document.getElementById('radarCount').innerText = `${admin} ADMIN DETECTED`;
+        } else {
+            radar.style.display = 'none';
+        }
+    }
+
+    function renderMasterTable(players) {
+        const container = document.getElementById('playerMasterList');
+        const currentQuery = document.getElementById('fastIndexerInput').value.toLowerCase();
+        container.innerHTML = '';
+
+        let filteredList = players.filter(p => {
+            if (activeTab === 'admin') return p.isAdmin;
+            if (activeTab === 'streamer') return p.isStreamer;
+            return true;
+        });
+
+        if (filteredList.length === 0) {
+            container.innerHTML = `<tr><td colspan="3" style="text-align:center; color:var(--text-dark); padding:35px;">NO IDENTIFIERS FOUND IN THIS NODE</td></tr>`;
+            document.getElementById('tableArea').style.display = 'block';
+            return;
+        }
+
+        filteredList.forEach(p => {
+            const tr = document.createElement('tr');
+            if (p.isAdmin) tr.className = 'row-admin';
+
+            let pingBadge = `<span class="tag-badge"><i class="fa-solid fa-wifi"></i> ${p.ping}ms</span>`;
+            if(p.ping >= 150) {
+                pingBadge = `<span class="tag-badge badge-ping-spike"><i class="fa-solid fa-triangle-exclamation"></i> HIGH PING: ${p.ping}ms</span>`;
+            }
+
+            // เลือกโลโก้แพลตฟอร์มไลฟ์สดให้เข้ากับช่อง
+            let platformIcon = '<i class="fa-solid fa-video"></i>';
+            if (p.streamPlatform === 'twitch') platformIcon = '<i class="fa-brands fa-twitch"></i>';
+            if (p.streamPlatform === 'youtube') platformIcon = '<i class="fa-brands fa-youtube"></i>';
+            if (p.streamPlatform === 'tiktok') platformIcon = '<i class="fa-brands fa-tiktok"></i>';
+            if (p.streamPlatform === 'facebook') platformIcon = '<i class="fa-brands fa-facebook"></i>';
+
+            tr.innerHTML = `
+                <td>#${p.id}</td>
+                <td>
+                    <strong style="color:var(--text-white); font-size:1rem;">${escapeHtml(p.name)}</strong>
+                    <div style="margin-top:6px; display:flex; flex-wrap:wrap; gap:4px;">
+                        ${pingBadge}
+                        ${p.isAdmin ? `<span class="tag-badge badge-red"><i class="fa-solid fa-shield"></i> INTEL: ADMIN</span>` : ''}
+                        ${p.isStreamer ? `<span class="tag-badge badge-amber">${platformIcon} LIVE STREAM</span>` : ''}
+                    </div>
+                </td>
+                <td>
+                    ${p.isStreamer && p.streamLink ? `
+                        <a href="${p.streamLink}" target="_blank" class="btn-live-warp">
+                            ${platformIcon} WATCH LIVE STREAM <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                        </a>
+                    ` : ''}
+                    
+                    ${p.steamHex !== 'ไม่มี' ? `<span class="tag-badge" onclick="copyIdentifierCode('${p.steamHex}', 'STEAM HEX')"><i class="fa-brands fa-steam"></i> HEX: ${p.steamHex}</span>` : ''}
+                    ${p.discordId !== 'ไม่มี' ? `<a href="https://discord.com/users/${p.discordId}" target="_blank" class="tag-badge" title="OPEN DISCORD USER PROFILE"><i class="fa-brands fa-discord"></i> DC: ${p.discordId} 🔗</a>` : ''}
+                    <span class="tag-badge" style="opacity: 0.35;" onclick="copyIdentifierCode('${p.license}', 'LICENSE')"><i class="fa-solid fa-fingerprint"></i> LC: ${p.license.substring(0,8)}...</span>
+                </td>
+            `;
+            
+            if (currentQuery) {
+                const idText = p.id.toString().toLowerCase();
+                const nameText = p.name.toLowerCase();
+                if (!idText.includes(currentQuery) && !nameText.includes(currentQuery)) {
+                    tr.style.display = "none";
+                }
+            }
+
+            container.appendChild(tr);
+        });
+
+        document.getElementById('tableArea').style.display = 'block';
+    }
+
+    function escapeHtml(text) {
+        return text.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&#039;");
+    }
+</script>
+
+</body>
+</html>
